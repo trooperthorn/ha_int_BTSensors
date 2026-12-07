@@ -2,7 +2,7 @@
 
 A custom Home Assistant integration that turns BLE advertisements seen by your [Bluetooth proxies](https://www.home-assistant.io/integrations/bluetooth/) into devices and entities -- for known sensor families (Govee, SwitchBot, ...) via well-tested decoder libraries, and for anything else via raw-capture diagnostic entities so it can be identified and a decoder contributed later.
 
-Minimum required Home Assistant version: 2026.9.0
+Minimum required Home Assistant version: 2026.12.0
 
 > **Before you install this for a Govee or SwitchBot device you already have working:** Home Assistant core ships its own `govee_ble` and `switchbot` integrations, actively maintained and Gold-quality-scale. This project depends on the exact same underlying libraries (`govee-ble`, `PySwitchbot`) for those vendors -- it does not reimplement their decoding. Running both core's integration and this one for the *same physical device* will create duplicate entities; either use core's integration for devices it already supports, or disable/ignore the core-discovered entry for that device if you want this integration to own it instead.
 
