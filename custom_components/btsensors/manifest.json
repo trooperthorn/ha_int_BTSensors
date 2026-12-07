@@ -23,8 +23,10 @@
       "connectable": true
     }
   ],
+  "categories": ["sensors"],
   "codeowners": ["@trooperthorn"],
   "config_flow": true,
+  "connectivity": ["bluetooth"],
   "dependencies": ["bluetooth_adapters"],
   "documentation": "https://github.com/trooperthorn/ha_int_btsensors",
   "integration_type": "device",

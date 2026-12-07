@@ -2,6 +2,26 @@
 
 Dated decisions and the alternatives that were rejected. Newest first.
 
+## 2026-12-06: HACS action still ignores brands, and no longer license
+
+The Marketplace catalog accepts no ignored HACS action checks (contributors
+docs, `marketplace/guides/catalog.md` and
+`marketplace/reference/validation.md`). The `brands` check passes when the
+integration ships `custom_components/btsensors/brand/icon.png`, which Home
+Assistant reads since 2026.3, or when the domain is listed in
+`home-assistant/brands`. Neither is true, and the icon is artwork for the
+owner to supply: custom integrations must not use Home Assistant branded
+images (`core/integrations/brands.md`), and nothing in this repository can
+stand in for one. The ignore stays until a 256 by 256 pixel `brand/icon.png`
+lands, with an optional 512 by 512 `icon@2x.png`; see `backlog.md`.
+
+The `license` ignore on branches other than `main`, from the 2026-09-04
+entry, is gone. The HACS license check reads the repository license from the
+GitHub API, which reports Apache-2.0 whichever branch runs it, and the `main`
+runs already pass that check.
+Rejected: drawing a placeholder icon, which the Marketplace would show as the
+face of the integration.
+
 ## 2026-11-23: Test harness is pytest-homeassistant, pinned with core
 
 `pytest-homeassistant-custom-component` stopped at 0.13.375 (core 2026.10.4)

@@ -14,6 +14,12 @@ The plugin loads automatically. `addopts` carries `-p no:respx` so Home
 Assistant installs its httpx alias before respx is imported, as the harness
 README requires.
 
+The "Verify runtime versions" step of `.github/workflows/test.yml` fails the
+job unless the installed `homeassistant` and `pytest-homeassistant` both equal
+the version pinned in `pyproject.toml` and Python is 3.14 at 3.14.2 or later.
+3.14.2 is the `REQUIRED_PYTHON_VER` of core 2026.12.0 and the
+`requires-python` of both core and the harness.
+
 The `bluetooth` extra of the harness is required even though this integration
 never imports those packages directly. Importing
 `homeassistant.components.bluetooth` (used by `coordinator.py`) transitively

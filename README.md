@@ -2,7 +2,7 @@
 
 A custom Home Assistant integration that turns BLE advertisements seen by your [Bluetooth proxies](https://www.home-assistant.io/integrations/bluetooth/) into devices and entities -- for known sensor families (Govee, SwitchBot, ...) via well-tested decoder libraries, and for anything else via raw-capture diagnostic entities so it can be identified and a decoder contributed later.
 
-Minimum required Home Assistant version: 2026.9.0
+Minimum required Home Assistant version: 2026.12.0
 
 > **Before you install this for a Govee or SwitchBot device you already have working:** Home Assistant core ships its own `govee_ble` and `switchbot` integrations, actively maintained and Gold-quality-scale. This project depends on the exact same underlying libraries (`govee-ble`, `PySwitchbot`) for those vendors -- it does not reimplement their decoding. Running both core's integration and this one for the *same physical device* will create duplicate entities; either use core's integration for devices it already supports, or disable/ignore the core-discovered entry for that device if you want this integration to own it instead.
 
@@ -51,15 +51,20 @@ Tests run against real captured advertisements (`tests/fixtures/advertisements.p
 
 [`custom_components/btsensors/quality_scale.yaml`](custom_components/btsensors/quality_scale.yaml) tracks this integration's status against Home Assistant's [Integration Quality Scale](https://developers.home-assistant.io/docs/core/integration-quality-scale/), targeting Platinum. It's an honest snapshot, not an aspirational claim -- most rules beyond Bronze are still `todo`.
 
+<!-- ha-marketplace:exclude-start -->
 ## Downloading
 
-### HACS
+### Marketplace
 
-Add this repository as a custom repository in [HACS](https://hacs.xyz/), category "Integration".
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_int_BTSensors&category=integration)
+
+1. Open the link above. The Marketplace (Settings -> Marketplace) offers to add this repository as a custom repository, which needs a GitHub connection.
+2. Install **BLE Sensors**. A first install loads without a restart; an update asks for one.
 
 ### Manual
 
 Copy `custom_components/btsensors` into your Home Assistant `custom_components` directory and restart.
+<!-- ha-marketplace:exclude-end -->
 
 ## Issues
 
